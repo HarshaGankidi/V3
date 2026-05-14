@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volery — An operating system for venture</title>
+<meta name="description" content="Volery indexes every signal across a VC firm's stack and turns it into one continuous intelligence layer.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600;700;800;900&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+
+<script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="mark">VOLERY</div>
+  <div class="bar"></div>
+  <div class="lbl">Indexing signal · v3.0</div>
+</div>
+
+<!-- 3D WORLD -->
+<canvas id="world"></canvas>
+<div class="vignette"></div>
+<div class="scan"></div>
+<div class="grain"></div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="brand">VOLERY</div>
+  <nav>
+    <ul class="nav-links">
+      <li><a href="#index">Index</a></li>
+      <li><a href="#deal">Deals</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#ops">Operations</a></li>
+      <li><a href="#firm">Firm</a></li>
+    </ul>
+  </nav>
+  <div class="nav-tag">
+    <span class="dot"></span>
+    <span>v3 · HYD · live</span>
+  </div>
+</header>
+
+<!-- RAIL -->
+<aside class="rail">
+  <div class="rail-row active" data-target="hero"><span>00</span><span class="tick"></span></div>
+  <div class="rail-row" data-target="index"><span>01</span><span class="tick"></span></div>
+  <div class="rail-row" data-target="deal"><span>02</span><span class="tick"></span></div>
+  <div class="rail-row" data-target="portfolio"><span>03</span><span class="tick"></span></div>
+  <div class="rail-row" data-target="ops"><span>04</span><span class="tick"></span></div>
+  <div class="rail-row" data-target="firm"><span>05</span><span class="tick"></span></div>
+</aside>
+
+<main>
+
+  <!-- ====================================================== -->
+  <!-- 00 · HERO                                              -->
+  <!-- ====================================================== -->
+  <section class="s s-hero" id="hero" data-screen-label="00 Hero">
+    <div class="s-inner">
+
+      <div class="hero-top">
+        <div class="hero-tag">
+          <span class="hero-tag-mark"></span>
+          <span>v3 · The intelligence layer for institutional venture</span>
+        </div>
+      </div>
+
+      <div class="hero-wordmark">
+        <span>VOL</span><span class="accent">E</span><span>RY</span>
+      </div>
+
+      <div class="hero-foot">
+        <div class="hero-tagline">
+          An operating system<br>for venture.
+        </div>
+        <div class="hero-meta">
+          <div class="meta-row"><span class="k">Status</span><span class="v">Live · Fund I — III</span></div>
+          <div class="meta-row"><span class="k">Built</span><span class="v">Hyderabad · 500034</span></div>
+          <div class="meta-row"><span class="k">Index</span><span class="v">14.2M signals · 1,840 firms</span></div>
+        </div>
+      </div>
+
+      <div class="hero-scroll">
+        <span>Scroll to descend</span>
+        <span class="arrow"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== -->
+  <!-- 01 · INDEX                                             -->
+  <!-- ====================================================== -->
+  <section class="s s-index" id="index" data-section="01 · Ingest" data-screen-label="01 Index">
+    <div class="s-inner">
+      <div class="copy">
+        <div class="section-tag">01 · Ingest</div>
+        <h2 class="heading">Every signal,<br>indexed.<span class="o">.</span></h2>
+        <p class="lede">Email. Calendar. Deal flow. Founder updates. Portfolio data rooms. Public filings. LP correspondence. Volery indexes the firm's full surface area continuously, in the background — and turns it into one structured intelligence layer.</p>
+        <p class="lede">Nothing is uploaded. Nothing is manual. The operating system sits where the work already happens.</p>
+      </div>
+      <div class="feed">
+        <div class="feed-header">
+          <span>Live ingest</span>
+          <span>1840 firms · 24/7</span>
+        </div>
+        <div id="feed-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== -->
+  <!-- 02 · DEAL INTELLIGENCE                                 -->
+  <!-- ====================================================== -->
+  <section class="s s-deal" id="deal" data-section="02 · Decide" data-screen-label="02 Deal">
+    <div class="s-inner">
+      <div>
+        <div class="section-tag">02 · Decide</div>
+        <h2 class="heading">Decisions,<br>scored<span class="o">.</span></h2>
+        <p class="lede">Every inbound is scored, every memo drafted, every diligence pack indexed before the partner meeting. Volery doesn't replace judgement — it makes sure judgement is the only thing partners have to bring to the room.</p>
+        <p class="lede">Models trained on the firm's own outcomes, not someone else's. Each fund develops its own internal logic.</p>
+      </div>
+      <div class="score-card">
+        <div class="score-head">
+          <div>
+            <div style="font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--bone-mid);margin-bottom:8px;">Active deal</div>
+            <div class="deal-name">Northwind AI</div>
+          </div>
+          <div class="stage">Series A · IC Tue</div>
+        </div>
+        <div class="row">
+          <span class="label">Volery score</span>
+          <span class="num hot" data-counter data-target="8.4" data-decimals="1">0.0</span>
+        </div>
+        <div class="row">
+          <span class="label">Team signal</span>
+          <span class="num" data-counter data-target="9.1" data-decimals="1">0.0</span>
+        </div>
+        <div class="row">
+          <span class="label">Market velocity</span>
+          <span class="num warn" data-counter data-target="7.2" data-decimals="1">0.0</span>
+        </div>
+        <div class="row">
+          <span class="label">Defensibility</span>
+          <span class="num" data-counter data-target="8.0" data-decimals="1">0.0</span>
+        </div>
+        <div class="row">
+          <span class="label">Capital efficiency</span>
+          <span class="num" data-counter data-target="8.6" data-decimals="1">0.0</span>
+        </div>
+        <div class="row">
+          <span class="label">Fund fit</span>
+          <span class="num hot" data-counter data-target="9.3" data-decimals="1">0.0</span>
+        </div>
+        <div class="score-bar"></div>
+        <div class="score-bar-label">
+          <span>Memo · 74% drafted</span>
+          <span>26% partner review</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== -->
+  <!-- 03 · PORTFOLIO                                         -->
+  <!-- ====================================================== -->
+  <section class="s s-portfolio" id="portfolio" data-section="03 · Hold" data-screen-label="03 Portfolio">
+    <div class="s-inner">
+      <div>
+        <div class="section-tag">03 · Hold</div>
+        <h2 class="heading">The position,<br>in motion<span class="o">.</span></h2>
+        <p class="lede">A live read on every company you hold. Burn, run-rate, hiring velocity, churn, NRR, founder sentiment — reconciled from the data rooms, the updates, and the calendar. Health drifts are surfaced before the next board meeting, not after.</p>
+        <p class="lede">No more quarterly snapshots stitched together from PDFs. The portfolio is continuous.</p>
+      </div>
+      <div class="portfolio-table">
+        <div class="head">
+          <span>Company</span>
+          <span style="text-align:right;">ARR</span>
+          <span style="text-align:right;">90d Δ</span>
+          <span style="text-align:right;">Health</span>
+        </div>
+        <div class="r">
+          <span class="co">Helia Robotics</span>
+          <span class="val">$8.4M</span>
+          <span class="delta up">+18%</span>
+          <span class="health green">Strong</span>
+        </div>
+        <div class="r">
+          <span class="co">Vela Cloud</span>
+          <span class="val">$6.1M</span>
+          <span class="delta up">+11%</span>
+          <span class="health green">Strong</span>
+        </div>
+        <div class="r">
+          <span class="co">Quay Health</span>
+          <span class="val">$4.7M</span>
+          <span class="delta dn">−6%</span>
+          <span class="health amber">Watch</span>
+        </div>
+        <div class="r">
+          <span class="co">Slate Logistics</span>
+          <span class="val">$4.2M</span>
+          <span class="delta up">+22%</span>
+          <span class="health green">Strong</span>
+        </div>
+        <div class="r">
+          <span class="co">Ostara Bio</span>
+          <span class="val">$2.1M</span>
+          <span class="delta up">+9%</span>
+          <span class="health green">Strong</span>
+        </div>
+        <div class="r">
+          <span class="co">Pyre Energy</span>
+          <span class="val">$1.8M</span>
+          <span class="delta dn">−14%</span>
+          <span class="health red">Hold</span>
+        </div>
+        <div class="r">
+          <span class="co">Sundial Foods</span>
+          <span class="val">$1.4M</span>
+          <span class="delta up">+4%</span>
+          <span class="health amber">Watch</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== -->
+  <!-- 04 · LP OPERATIONS                                     -->
+  <!-- ====================================================== -->
+  <section class="s s-ops" id="ops" data-section="04 · Operate" data-screen-label="04 Operations">
+    <div class="s-inner">
+      <div>
+        <div class="section-tag">04 · Operate</div>
+        <h2 class="heading">Capital,<br>in operation<span class="o">.</span></h2>
+        <p class="lede">Capital calls. LP reporting. Quarterly letters. Tax packages. Side letter compliance. The work that consumes the back office now runs as a continuous workflow — drafted, reconciled, dispatched.</p>
+        <p class="lede">Your CFO supervises the operating system. They don't operate it.</p>
+      </div>
+      <div class="ops-stack">
+        <div class="ops-doc">
+          <span class="num">001</span>
+          <div>
+            <div class="ttl">Q2 Capital Call · Fund III</div>
+            <div class="sub">$24.5M · 38 LPs · drafted</div>
+          </div>
+          <div class="status signal"><span class="b"></span>Ready</div>
+        </div>
+        <div class="ops-doc">
+          <span class="num">002</span>
+          <div>
+            <div class="ttl">LP letter · Q1 2026</div>
+            <div class="sub">Fund II · 17 pages · cross-checked vs portfolio data</div>
+          </div>
+          <div class="status green"><span class="b"></span>Sent</div>
+        </div>
+        <div class="ops-doc">
+          <span class="num">003</span>
+          <div>
+            <div class="ttl">K-1 Schedule · Fund I</div>
+            <div class="sub">42 LPs · awaiting auditor sign-off</div>
+          </div>
+          <div class="status amber"><span class="b"></span>In review</div>
+        </div>
+        <div class="ops-doc">
+          <span class="num">004</span>
+          <div>
+            <div class="ttl">Side letter audit</div>
+            <div class="sub">114 clauses · 0 breaches</div>
+          </div>
+          <div class="status green"><span class="b"></span>Clean</div>
+        </div>
+        <div class="ops-doc">
+          <span class="num">005</span>
+          <div>
+            <div class="ttl">Annual report · Fund III</div>
+            <div class="sub">Drafting · 62% complete</div>
+          </div>
+          <div class="status signal"><span class="b"></span>Active</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== -->
+  <!-- 05 · THE FIRM                                          -->
+  <!-- ====================================================== -->
+  <section class="s s-firm" id="firm" data-section="05 · Firm" data-screen-label="05 Firm">
+    <div class="s-inner">
+      <div class="section-tag" style="justify-content:center;display:inline-flex;">05 · Firm</div>
+      <h2 class="firm-statement">
+        Built in Hyderabad<span class="o">.</span><br>
+        <span class="dim">For institutional venture,</span><br>
+        everywhere.
+      </h2>
+
+      <div class="firm-meta">
+        <div class="col">
+          <div class="k">Founder</div>
+          <div class="v">Rakesh Gankidi</div>
+          <div class="v sub">Builds the operating system.</div>
+        </div>
+        <div class="col">
+          <div class="k">Locale</div>
+          <div class="v">Hyderabad</div>
+          <div class="v sub">Road No. 12, Banjara Hills, 500034</div>
+        </div>
+        <div class="col">
+          <div class="k">For firms</div>
+          <div class="v">$100M – $2B</div>
+          <div class="v sub">Institutional venture, multi-fund.</div>
+        </div>
+        <div class="col">
+          <div class="k">Contact</div>
+          <div class="v contact">ABCDE@volery.co</div>
+          <div class="v sub">Diligence on request.</div>
+        </div>
+      </div>
+
+      <footer>
+        <span>VOLERY · v3 · 2026</span>
+        <span>One operating system. Every signal.</span>
+        <span>HYD · 500034</span>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<script type="module" src="world.js"></script>
+<script src="scroll.js"></script>
+
+</body>
+</html>
